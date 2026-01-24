@@ -1,3 +1,4 @@
 # Ignore sensitive configuration files
-.env
-Aeotec_Multisensor_6.txt
+**/.env
+**/*.txt
+*Beestat.txt
