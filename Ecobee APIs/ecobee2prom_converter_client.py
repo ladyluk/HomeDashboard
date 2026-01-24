@@ -45,17 +45,16 @@ def metrics():
     beestat_sync = requests.get(SYNC_URL)
     if beestat_sync.ok:                                    
         beestat = requests.get(READ_URL)
-        thermostats = json.dumps({})
         if beestat.ok:
             response = app.response_class(  
-                response=json.dumps(thermostats),
+                response=json.dumps(beestat.json()),
                 status=200,
                 mimetype='application/json'
             )
             return response
         else:
             response = app.response_class(
-                response=json.dumps(thermostats),
+                response=json.dumps({}),
                 status=500,
                 mimetype='application/json'
             )
