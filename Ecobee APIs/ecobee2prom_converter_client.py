@@ -5,6 +5,11 @@ import time
 import re
 
 from flask import render_template, Flask, make_response, Response
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
+
 app = Flask(__name__)
 
 API_FILE = "Beestat_API_Key.txt"
@@ -42,12 +47,19 @@ def metrics():
         beestat = requests.get(READ_URL)
         thermostats = json.dumps({})
         if beestat.ok:
-            thermostats = beestat.json()
-            return 'accessed beestat server'
+            response = app.response_class(  
+                response=json.dumps(thermostats),
+                status=200,
+                mimetype='application/json'
+            )
+            return response
         else:
-            with open('example.json','r') as file:
-                thermostats = json.load(file)
-            return 'accessed example.json'
+            response = app.response_class(
+                response=json.dumps(thermostats),
+                status=500,
+                mimetype='application/json'
+            )
+            return response
 
 if __name__ == '__main__':
-    app.run(port=5002,debug=True)
+    app.run(host='0.0.0.0', port=5002, debug=True)
